@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframe Mockup - Aplikasi Pelanggan Bioskop (Mobile)</title>
+    <!-- Google Fonts: Inter for premium clean sans-serif look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS variables for consistent grayscale wireframe palette with technical accents */
+        :root {
+            --app-bg: #f8fafc; /* Slate 50 - high contrast phone interior */
+            --border-color: #cbd5e1; /* Slate 300 - soft wireframe border */
+            --text-dark: #0f172a; /* Slate 900 */
+            --text-muted: #64748b; /* Slate 500 */
+            --wireframe-blue: #2563eb; /* Blueprint active accent blue */
+            --wireframe-blue-light: #dbeafe; /* Soft blue background */
+            --occupied-color: #cbd5e1; /* Grayscale occupied seats */
+            --success-color: #16a34a; /* Validation/Success */
+            --font-family: 'Inter', -apple-system, sans-serif;
+            --shadow-premium: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+        }
+
+        body {
+            background-color: #e2e8f0; /* Simple elegant neutral light grey background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Simple mobile-sized div - standardized border thickness to 1px */
+        .mobile-wireframe-frame {
+            width: 375px;
+            height: 812px;
+            background-color: var(--app-bg);
+            border: 1px solid var(--text-dark);
+            border-radius: 16px;
+            box-shadow: var(--shadow-premium);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+        }
+
+        /* Active View Container */
+        .view-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 20px 80px 20px; /* offset bottom nav space */
+            position: relative;
+            scrollbar-width: none; /* Hide scrollbar for clean app mockup */
+        }
+        .view-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Bottom App Navigation Bar - standardized border thickness to 1px */
+        .app-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: white;
+            border-top: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            z-index: 98;
+        }
+
+        .app-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            gap: 4px;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+
+        .app-nav-item.active {
+            color: var(--wireframe-blue);
+        }
+
+        /* Nav icon outline - standardized border thickness to 1px */
+        .app-nav-icon {
+            width: 20px;
+            height: 20px;
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .app-nav-icon.circle {
+            border-radius: 50%;
+        }
+
+        /* ==========================================================================
+           VIEWS STYLING (LOW-FI WIREFRAME COMPONENTS)
+           ========================================================================== */
+        .app-header {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .app-header h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .app-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Low-Fi Image Placeholder Component - standardized border thickness to 1px */
+        .wireframe-img {
+            background-color: #e2e8f0;
+            border: 1px dashed #cbd5e1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Crossed lines for classic wireframe box */
+        .wireframe-img::before, .wireframe-img::after {
+            content: '';
+            position: absolute;
+            width: 141%;
+            height: 1px;
+            background-color: #cbd5e1;
+            top: 50%;
+            left: 50%;
+        }
+
+        .wireframe-img::before { transform: translate(-50%, -50%) rotate(45deg); }
+        .wireframe-img::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+        .wireframe-img span {
+            background-color: white;
+            padding: 4px 8px;
+            border: 1px solid var(--border-color);
+            font-size: 10px;
+            color: var(--text-muted);
+            z-index: 1;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Common Wireframe Form Controls */
+        .form-group {
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Form input outline - standardized border thickness to 1px */
+        .form-input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            background-color: white;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: var(--wireframe-blue);
+        }
+
+        /* Button outlines - standardized border thickness to 1px */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 44px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--text-dark);
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            border: 1px dashed var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f1f5f9;
+        }
+
+        .btn-accent {
+            background-color: var(--wireframe-blue);
+            color: white;
+            border-color: var(--wireframe-blue);
+        }
+
+        .btn-accent:hover {
+            opacity: 0.9;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn-disabled {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 1: AUTH
+           -------------------------------------------------------------------------- */
+        .auth-view {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+        }
+
+        .auth-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            margin: 0 auto 16px auto;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .auth-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .auth-header p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Auth tab indicator line - standardized border thickness to 1px */
+        .tabs-wire {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .tab-wire-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 1px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .tab-wire-item.active {
+            color: var(--wireframe-blue);
+            border-bottom-color: var(--wireframe-blue);
+        }
+
+        .social-login-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .social-btn {
+            height: 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            background: white;
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 2: HOME CATALOG
+           -------------------------------------------------------------------------- */
+        .home-search {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .home-search input {
+            padding-left: 36px;
+        }
+
+        .home-search::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 13px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .movie-list-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* Movie card border - standardized border thickness to 1px */
+        .movie-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            background: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card:hover {
+            border-color: var(--wireframe-blue);
+        }
+
+        .movie-card-img {
+            width: 100%;
+            height: 160px;
+        }
+
+        /* Standard wireframe crossed lines with NO visual span text inside posters */
+        .movie-card-img::before, .movie-card-img::after {
+            content: '';
+            position: absolute;
+            width: 141%;
+            height: 1px;
+            background-color: #cbd5e1;
+            top: 50%;
+            left: 50%;
+        }
+
+        .movie-card-info {
+            padding: 10px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .movie-card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .movie-card-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tag-rating {
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 3: MOVIE DETAIL & SCHEDULE
+           -------------------------------------------------------------------------- */
+        .movie-detail-hero {
+            height: 180px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .detail-meta-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .meta-pill {
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .synopsis-box {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .schedule-section {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Select dropdown border - standardized border thickness to 1px */
+        .select-styled {
+            width: 100%;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+            background-color: white;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .date-slider {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+        .date-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Date chip border - standardized border thickness to 1px */
+        .date-chip {
+            flex: 0 0 60px;
+            height: 60px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .date-chip span.day {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .date-chip span.num {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .date-chip.active {
+            border-color: var(--wireframe-blue);
+            background-color: var(--wireframe-blue-light);
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        /* Time bubble outline - standardized border thickness to 1px */
+        .time-bubble {
+            height: 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .time-bubble.active {
+            border-color: var(--wireframe-blue);
+            background-color: var(--wireframe-blue-light);
+            color: var(--wireframe-blue);
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 4: SEAT SELECTION
+           -------------------------------------------------------------------------- */
+        /* Screen curved boundary line - standardized border thickness to 1px */
+        .screen-curved {
+            width: 80%;
+            height: 8px;
+            border-bottom: 1px solid var(--text-dark);
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .screen-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .seat-grid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        .seat-row {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .row-letter {
+            width: 14px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .seat-node {
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 7px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: white;
+            transition: all 0.2s;
+        }
+
+        .seat-node.occupied {
+            background-color: var(--occupied-color);
+            border-color: var(--occupied-color);
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .seat-node.selected {
+            background-color: var(--wireframe-blue);
+            border-color: var(--wireframe-blue);
+            color: white;
+            box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+        }
+
+        .seat-node.walkway {
+            width: 12px;
+            border: none;
+            background: transparent;
+            cursor: default;
+        }
+
+        .legend-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .legend-box {
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+        }
+
+        .legend-box.available { background-color: white; }
+        .legend-box.occupied { background-color: var(--occupied-color); border: none; }
+        .legend-box.selected { background-color: var(--wireframe-blue); border: none; }
+
+        .selection-bill {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .selection-bill-details h4 {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .selection-bill-details p {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .selection-bill-price {
+            text-align: right;
+        }
+
+        .selection-bill-price h4 {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .selection-bill-price p {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--wireframe-blue);
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 5: PAYMENT & CHECKOUT
+           -------------------------------------------------------------------------- */
+        /* Receipt summary border - standardized border thickness to 1px */
+        .receipt-summary {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .receipt-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .receipt-row.total {
+            font-size: 14px;
+            font-weight: 700;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            margin-top: 4px;
+            color: var(--wireframe-blue);
+        }
+
+        .payment-methods-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Payment card border - standardized border thickness to 1px */
+        .payment-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-card-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .payment-card-icon {
+            width: 28px;
+            height: 20px;
+            background-color: #e2e8f0;
+            border: 1px solid var(--border-color);
+            border-radius: 3px;
+            font-size: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Payment radio button - standardized border thickness to 1px */
+        .payment-card-radio {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-card.active {
+            border-color: var(--wireframe-blue);
+            background-color: var(--wireframe-blue-light);
+        }
+
+        .payment-card.active .payment-card-radio {
+            border-color: var(--wireframe-blue);
+            background-color: var(--wireframe-blue);
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 6: E-TICKET
+           -------------------------------------------------------------------------- */
+        .ticket-cutout-container {
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.06));
+            margin-bottom: 20px;
+        }
+
+        /* Ticket body outline - standardized border thickness to 1px */
+        .ticket-body {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 16px 16px 0 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* QR boundary box - standardized border thickness to 1px */
+        .ticket-qr {
+            width: 140px;
+            height: 140px;
+            border: 1px solid var(--text-dark);
+            padding: 8px;
+            position: relative;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+        }
+
+        .qr-line {
+            width: 80%;
+            height: 80%;
+            border: 1px dashed var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        .ticket-qr-status {
+            background-color: var(--success-color);
+            color: white;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .ticket-qr-status.used {
+            background-color: #ef4444;
+        }
+
+        /* Ticket side outlines - standardized border thickness to 1px */
+        .ticket-divider {
+            height: 16px;
+            background-image: radial-gradient(circle, transparent 6px, white 6px);
+            background-size: 20px 20px;
+            background-position: -10px;
+            border-left: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            background-color: transparent;
+            position: relative;
+        }
+
+        .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 10px;
+            right: 10px;
+            height: 1px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* Ticket bottom card outline - standardized border thickness to 1px */
+        .ticket-bottom {
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 16px 16px;
+            padding: 16px 20px;
+        }
+
+        .ticket-spec-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .ticket-spec-item h5 {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .ticket-spec-item p {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* --------------------------------------------------------------------------
+           VIEW 7: TRANSACTION HISTORY
+           -------------------------------------------------------------------------- */
+        /* History card border - standardized border thickness to 1px */
+        .history-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            background-color: white;
+            position: relative;
+        }
+
+        .history-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .history-card-code {
+            font-size: 11px;
+            font-family: monospace;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .history-card-status {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .history-card-status.active {
+            background-color: #dcfce7;
+            color: #15803d;
+        }
+
+        .history-card-status.used {
+            background-color: #f1f5f9;
+            color: #475569;
+        }
+
+        .history-card-body {
+            display: flex;
+            gap: 12px;
+        }
+
+        .history-card-poster {
+            width: 44px;
+            height: 60px;
+            border-radius: 6px;
+        }
+
+        .history-card-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .history-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .history-card-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .history-card-action {
+            align-self: flex-end;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--wireframe-blue);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Simple mobile-sized wireframe div centered on the page -->
+    <div class="mobile-wireframe-frame">
+        
+        <!-- Inner Scrollable Mobile Screen Container -->
+        <div class="view-container" id="mobile-view-container">
+            
+            <!-- --------------------------------------------------
+                 VIEW 1: AUTH (SPLASH, LOGIN, REGISTER)
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-auth">
+                <div class="auth-view">
+                    <div class="auth-logo wireframe-img">
+                        <span>Logo</span>
+                    </div>
+                    <div class="auth-header">
+                        <h2>CineTicket</h2>
+                        <p>Pesan tiket bioskop instan tanpa ribet.</p>
+                    </div>
+
+                    <div class="tabs-wire">
+                        <div class="tab-wire-item active" id="tab-login" onclick="toggleAuthTab('login')">Masuk</div>
+                        <div class="tab-wire-item" id="tab-register" onclick="toggleAuthTab('register')">Daftar Akun</div>
+                    </div>
+
+                    <div id="auth-login-form">
+                        <div class="form-group">
+                            <label class="form-label">Email / Nomor HP</label>
+                            <input type="text" class="form-input" placeholder="contoh: budi@email.com" value="pelanggan@demo.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kata Sandi</label>
+                            <input type="password" class="form-input" placeholder="Minimal 8 karakter" value="password123">
+                        </div>
+                        <button class="btn btn-primary btn-accent" style="margin-top: 10px;" onclick="simulateLogin()">Masuk Ke Aplikasi</button>
+                    </div>
+
+                    <div id="auth-register-form" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" class="form-input" placeholder="contoh: Budi Setiawan">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="contoh: budi@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nomor Handphone</label>
+                            <input type="tel" class="form-input" placeholder="contoh: 081234567890">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Kata Sandi</label>
+                            <input type="password" class="form-input" placeholder="Minimal 8 karakter">
+                        </div>
+                        <button class="btn btn-primary btn-accent" style="margin-top: 10px;" onclick="simulateLogin()">Daftar Akun Baru</button>
+                    </div>
+
+                    <div class="divider" style="margin: 20px 0; background-color: var(--border-color); height: 1px;"></div>
+                    
+                    <div style="text-align: center; font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Atau masuk dengan akun sosial</div>
+                    <div class="social-login-grid">
+                        <div class="social-btn">🌐 Google</div>
+                        <div class="social-btn">🍏 Apple ID</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 2: HOME CATALOG
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-home" style="display: none;">
+                <div class="app-header">
+                    <div>
+                        <p>Halo, Selamat Pagi!</p>
+                        <h1>Budi Setiawan</h1>
+                    </div>
+                    <div class="wireframe-img" style="width: 36px; height: 36px; border-radius: 50%;">
+                        <span>PP</span>
+                    </div>
+                </div>
+
+                <!-- Kept search bar, but made it non-functional (removed event listener) -->
+                <div class="home-search">
+                    <input type="text" class="form-input" placeholder="Cari film, genre, sutradara...">
+                </div>
+
+                <!-- Removed the Sedang Tayang and Segera Hadir tabs altogether. Just list the "now" showing grid. -->
+                <div style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin: 8px 0; text-transform: uppercase; letter-spacing: 0.5px;">Sedang Tayang</div>
+
+                <div class="movie-list-grid" id="movie-grid">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 3: MOVIE DETAILS & SCHEDULE SELECTOR
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-detail" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; cursor: pointer;" onclick="switchView('home')">
+                    <span>←</span> <span style="font-size: 13px; font-weight: 600;">Kembali ke Katalog</span>
+                </div>
+
+                <div class="movie-detail-hero wireframe-img" id="detail-hero-box">
+                    <span></span>
+                </div>
+
+                <h1 id="detail-title" style="font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px;">Judul Film</h1>
+                
+                <div class="detail-meta-row">
+                    <span class="meta-pill" id="detail-genre">Genre</span>
+                    <span class="meta-pill" id="detail-duration">0 Menit</span>
+                    <span class="meta-pill tag-rating" id="detail-rating" style="border-radius: 4px;">SU</span>
+                </div>
+
+                <div class="synopsis-box">
+                    <h4 style="font-size: 11px; font-weight: 700; margin-bottom: 4px; color: var(--text-dark);">SINOPSIS</h4>
+                    <p id="detail-synopsis">Sinopsis film lorem ipsum...</p>
+                </div>
+
+                <div class="schedule-section">
+                    <div class="section-subtitle">Pilih Lokasi Bioskop & Studio</div>
+                    <select class="select-styled" id="select-cinema" onchange="updateCinemaInfo()">
+                        <option value="GI_STUDIO1">Grand Indonesia XXI - Studio 1 (Regular - Rp50.000)</option>
+                        <option value="PIM_STUDIO2">Pondok Indah Mall 2 XXI - Studio 2 (Regular - Rp45.000)</option>
+                        <option value="SENCIT_STUDIO1">Senayan City XXI - Studio 1 (Premiere - Rp80.000)</option>
+                    </select>
+
+                    <div class="section-subtitle">Pilih Tanggal Tayang</div>
+                    <div class="date-slider" id="date-slider">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <div class="section-subtitle">Pilih Jam Tayang (Studio)</div>
+                    <div class="time-grid" id="time-grid">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <button class="btn btn-primary btn-accent btn-disabled" id="btn-detail-next" onclick="goToSeatsView()">Pilih Kursi Penonton</button>
+                </div>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 4: SEAT SELECTION
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-seats" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; cursor: pointer;" onclick="switchView('detail')">
+                    <span>←</span> <span style="font-size: 13px; font-weight: 600;">Ganti Detail Pemesanan</span>
+                </div>
+
+                <div class="screen-curved"></div>
+                <div class="screen-label">Layar Studio Utama Bioskop</div>
+
+                <div class="seat-grid-container" id="seat-grid">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <div class="legend-container">
+                    <div class="legend-item">
+                        <div class="legend-box available"></div>
+                        <span>Tersedia</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box selected"></div>
+                        <span>Dipilih</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box occupied"></div>
+                        <span>Terisi</span>
+                    </div>
+                </div>
+
+                <div class="selection-bill">
+                    <div class="selection-bill-details">
+                        <h4>Kursi yang Dipilih</h4>
+                        <p id="seats-selected-list">-</p>
+                    </div>
+                    <div class="selection-bill-price">
+                        <h4>Total Bayar</h4>
+                        <p id="seats-total-price">Rp0</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-accent btn-disabled" id="btn-seats-next" onclick="goToPaymentView()">Lanjutkan Ke Pembayaran</button>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 5: PAYMENT & CHECKOUT
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-payment" style="display: none;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; cursor: pointer;" onclick="switchView('seats')">
+                    <span>←</span> <span style="font-size: 13px; font-weight: 600;">Ganti Kursi</span>
+                </div>
+
+                <div class="app-header" style="margin-bottom: 12px;">
+                    <h1>Rincian Tagihan</h1>
+                </div>
+
+                <div class="receipt-summary">
+                    <h3 style="font-size: 14px; margin-bottom: 8px; color: var(--text-dark);" id="pay-movie-title">Nama Film</h3>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Bioskop & Studio</span>
+                        <strong id="pay-cinema-info">Grand Indonesia Studio 1</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Jadwal & Waktu</span>
+                        <strong id="pay-time-info">Minggu, 31 Mei - 14:30 WIB</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Kursi Pilihan</span>
+                        <strong id="pay-seats-list">E12, E13</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);" id="pay-ticket-qty">Harga Tiket (2x)</span>
+                        <strong id="pay-ticket-subtotal">Rp100.000</strong>
+                    </div>
+                    <div class="receipt-row">
+                        <span style="color: var(--text-muted);">Biaya Layanan Aplikasi</span>
+                        <strong>Rp4.000</strong>
+                    </div>
+                    <div class="receipt-row total">
+                        <span>Total Pembayaran</span>
+                        <span id="pay-grand-total">Rp104.000</span>
+                    </div>
+                </div>
+
+                <div class="section-subtitle">Metode Pembayaran Online</div>
+                <div class="payment-methods-list">
+                    <div class="payment-card active" onclick="selectPaymentMethod('gopay')">
+                        <div class="payment-card-info">
+                            <div class="payment-card-icon">GoPay</div>
+                            <span class="payment-card-name">E-Wallet GoPay</span>
+                        </div>
+                        <div class="payment-card-radio"></div>
+                    </div>
+                    <div class="payment-card" onclick="selectPaymentMethod('bca')">
+                        <div class="payment-card-info">
+                            <div class="payment-card-icon">BCA VA</div>
+                            <span class="payment-card-name">BCA Virtual Account</span>
+                        </div>
+                        <div class="payment-card-radio"></div>
+                    </div>
+                    <div class="payment-card" onclick="selectPaymentMethod('cc')">
+                        <div class="payment-card-info">
+                            <div class="payment-card-icon">CARD</div>
+                            <span class="payment-card-name">Kartu Kredit / Debit</span>
+                        </div>
+                        <div class="payment-card-radio"></div>
+                    </div>
+                </div>
+
+                <!-- Bypassed overlay mock delay processing entirely -->
+                <button class="btn btn-primary btn-accent" onclick="simulatePaymentProcessing()">Konfirmasi & Bayar Sekarang</button>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 6: E-TICKET (QR AND DETAILS)
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-eticket" style="display: none;">
+                <div class="app-header" style="margin-bottom: 12px;">
+                    <h1>E-Ticket Anda</h1>
+                </div>
+
+                <div class="ticket-cutout-container">
+                    <div class="ticket-body">
+                        <div class="ticket-qr">
+                            <div class="qr-line" id="ticket-qr-box">
+                                [QR CODE]
+                            </div>
+                        </div>
+                        
+                        <div class="ticket-qr-status" id="ticket-status-pill">E-Ticket Aktif</div>
+                        
+                        <h2 style="font-size: 16px; font-weight: 700; color: var(--text-dark); text-align: center; margin-bottom: 2px;" id="ticket-movie-title">Garuda di Dadaku</h2>
+                        <p style="font-size: 11px; font-family: monospace; color: var(--text-muted); font-weight: 700;" id="ticket-booking-code">BOOKING #NFLX-7389-91</p>
+                    </div>
+                    
+                    <div class="ticket-divider"></div>
+                    
+                    <div class="ticket-bottom">
+                        <div class="ticket-spec-grid">
+                            <div class="ticket-spec-item">
+                                <h5>Lokasi</h5>
+                                <p id="ticket-cinema">Grand Indonesia XXI</p>
+                            </div>
+                            <div class="ticket-spec-item">
+                                <h5>Studio</h5>
+                                <p id="ticket-studio">Studio 1</p>
+                            </div>
+                            <div class="ticket-spec-item">
+                                <h5>Waktu</h5>
+                                <p id="ticket-time">31 Mei, 14:30 WIB</p>
+                            </div>
+                            <div class="ticket-spec-item">
+                                <h5>Kursi</h5>
+                                <p id="ticket-seats">E12, E13</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" style="margin-top: 16px; height: 38px; font-size: 12px;" onclick="switchView('home')">Kembali ke Beranda</button>
+            </div>
+
+            <!-- --------------------------------------------------
+                 VIEW 7: BOOKING HISTORY ("TIKET SAYA")
+                 -------------------------------------------------- -->
+            <div class="app-view" id="view-history" style="display: none;">
+                <div class="app-header">
+                    <h1>Riwayat Tiket</h1>
+                </div>
+
+                <div class="tabs-wire" style="margin-bottom: 16px;">
+                    <div class="tab-wire-item active">Aktif (1)</div>
+                    <div class="tab-wire-item">Selesai / Batal</div>
+                </div>
+
+                <div id="history-container">
+                    <!-- Rendered dynamically by JS - Always assumed after order -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Nav Frame Navigation -->
+        <nav class="app-nav" id="app-nav-bar" style="display: none;">
+            <button class="app-nav-item active" id="nav-item-home" onclick="switchView('home')">
+                <div class="app-nav-icon">🎬</div>
+                <span>Beranda</span>
+            </button>
+            <button class="app-nav-item" id="nav-item-tickets" onclick="showHistoryFromNav()">
+                <div class="app-nav-icon circle">🎟️</div>
+                <span>Tiket Saya</span>
+            </button>
+            <button class="app-nav-item" id="nav-item-profile" onclick="resetFlow()">
+                <div class="app-nav-icon">👤</div>
+                <span>Akun/Keluar</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT STATE MANAGEMENT & INTERACTION LOGIC
+         ========================================================================= -->
+    <script>
+        // --------------------------------------------------
+        // APP MOCK STATE
+        // --------------------------------------------------
+        const state = {
+            activeView: 'auth',
+            isLoggedIn: false,
+            movies: [
+                { id: 1, title: 'Garuda di Dadaku', genre: 'Drama / Sport', duration: 110, rating: 'SU', status: 'now', synopsis: 'Budi, seorang anak kelas 6 SD memiliki mimpi menjadi pemain sepak bola nasional terhebat. Namun mimpinya ditentang sang kakek yang menginginkannya menjadi dokter. Perjuangan Budi menembus seleksi timnas U-13 dipenuhi haru dan semangat juang yang tinggi.' },
+                { id: 2, title: 'Laskar Pelangi', genre: 'Drama / Inspiratif', duration: 124, rating: 'SU', status: 'now', synopsis: 'Kisah perjuangan sepuluh anak di Pulau Belitung dari keluarga miskin yang bersekolah di sebuah SD Muhammadiyah yang terancam ditutup. Dengan segala keterbatasan, mereka terus memelihara mimpi besar berkat inspirasi dari sang guru, Bu Muslimah.' },
+                { id: 3, title: 'The Raid', genre: 'Laga / Kriminal', duration: 101, rating: '17+', status: 'now', synopsis: 'Sebuah tim elite polisi taktis menyerbu apartemen kumuh 30 lantai di jantung kota Jakarta yang menjadi sarang gembong narkoba kejam. Ketika penyamaran mereka terbongkar, mereka harus bertarung di setiap lantai demi bisa keluar hidup-hidup.' },
+                { id: 4, title: 'Gundala', genre: 'Aksi / Sci-Fi', duration: 123, rating: '13+', status: 'now', synopsis: 'Sancaka hidup di jalanan sejak ditinggal orang tuanya. Menghadapi keadaan kota yang semakin tidak aman dan dipenuhi ketidakadilan, Sancaka harus memilih: tetap hidup aman sendiri atau keluar sebagai Gundala untuk membela orang tertindas.' }
+            ],
+            selectedMovie: null, // will fall back to movie 0 (Garuda di Dadaku) on detail route
+            selectedCinema: 'Grand Indonesia XXI - Studio 1',
+            selectedCinemaKey: 'GI_STUDIO1',
+            ticketPrice: 50000,
+            selectedDate: '31 Mei',
+            selectedTime: '14:30',
+            selectedSeats: ['E12', 'E13'],
+            activePaymentMethod: 'gopay',
+            bookingCode: 'BOOKING #NFLX-7389-91', // pre-filled active order
+            ticketStatus: 'ACTIVE' // ACTIVE, USED
+        };
+
+        // Initialize state so movie details is set to movie[0]
+        state.selectedMovie = state.movies[0];
+
+        // --------------------------------------------------
+        // RENDER FUNCTIONS
+        // --------------------------------------------------
+        
+        // Render Movie Grid on Catalog page (Only shows movies marked 'now')
+        function renderMovieGrid() {
+            const grid = document.getElementById('movie-grid');
+            grid.innerHTML = '';
+            
+            const filteredMovies = state.movies.filter(movie => {
+                return movie.status === 'now';
+            });
+
+            filteredMovies.forEach(movie => {
+                const card = document.createElement('div');
+                card.className = 'movie-card';
+                card.onclick = () => selectMovie(movie.id);
+                
+                card.innerHTML = `
+                    <div class="movie-card-img wireframe-img"></div>
+                    <div class="movie-card-info">
+                        <div class="movie-card-title">${movie.title}</div>
+                        <div class="movie-card-meta">
+                            <span>${movie.genre.split(' / ')[0]}</span>
+                            <span class="tag-rating">${movie.rating}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Render Date Chips
+        function renderDateChips() {
+            const slider = document.getElementById('date-slider');
+            slider.innerHTML = '';
+            
+            const dates = [
+                { day: 'Hari Ini', num: '30', label: '30 Mei' },
+                { day: 'Besok', num: '31', label: '31 Mei' },
+                { day: 'Sen', num: '01', label: '1 Jun' },
+                { day: 'Sel', num: '02', label: '2 Jun' },
+                { day: 'Rab', num: '03', label: '3 Jun' }
+            ];
+
+            dates.forEach(d => {
+                const chip = document.createElement('div');
+                chip.className = `date-chip ${state.selectedDate === d.label ? 'active' : ''}`;
+                chip.onclick = () => {
+                    state.selectedDate = d.label;
+                    renderDateChips();
+                    validateScheduleSelection();
+                };
+                chip.innerHTML = `
+                    <span class="day">${d.day}</span>
+                    <span class="num">${d.num}</span>
+                `;
+                slider.appendChild(chip);
+            });
+        }
+
+        // Render Showtime bubbles
+        function renderShowtimes() {
+            const grid = document.getElementById('time-grid');
+            grid.innerHTML = '';
+            
+            const times = ['12:15', '14:30', '16:45', '19:00', '21:15'];
+            
+            times.forEach(time => {
+                const bubble = document.createElement('div');
+                bubble.className = `time-bubble ${state.selectedTime === time ? 'active' : ''}`;
+                bubble.onclick = () => {
+                    state.selectedTime = time;
+                    renderShowtimes();
+                    validateScheduleSelection();
+                };
+                bubble.textContent = time;
+                grid.appendChild(bubble);
+            });
+        }
+
+        // Render Seats Interactive Layout Grid
+        function renderSeatsGrid() {
+            const grid = document.getElementById('seat-grid');
+            grid.innerHTML = '';
+            
+            const rows = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+            const cols = 10;
+            
+            // Hardcode occupied seats for realistic mockup demonstration
+            const occupiedSeats = ['B3', 'B4', 'C7', 'C8', 'D1', 'D2', 'F5', 'F6', 'H9', 'H10'];
+            
+            rows.forEach(row => {
+                const rowDiv = document.createElement('div');
+                rowDiv.className = 'seat-row';
+                
+                // Left row identifier letter
+                const leftLetter = document.createElement('div');
+                leftLetter.className = 'row-letter';
+                leftLetter.textContent = row;
+                rowDiv.appendChild(leftLetter);
+                
+                for(let c = 1; c <= cols; c++) {
+                    // Add aisle/walkway after seat 3 and seat 7
+                    if (c === 4 || c === 8) {
+                        const aisle = document.createElement('div');
+                        aisle.className = 'seat-node walkway';
+                        rowDiv.appendChild(aisle);
+                    }
+                    
+                    const seatId = `${row}${c}`;
+                    const seatNode = document.createElement('div');
+                    
+                    if (occupiedSeats.includes(seatId)) {
+                        seatNode.className = 'seat-node occupied';
+                        seatNode.textContent = 'X';
+                    } else {
+                        const isSelected = state.selectedSeats.includes(seatId);
+                        seatNode.className = `seat-node ${isSelected ? 'selected' : ''}`;
+                        seatNode.textContent = seatId;
+                        seatNode.onclick = () => toggleSeatSelection(seatId);
+                    }
+                    
+                    rowDiv.appendChild(seatNode);
+                }
+                
+                // Right row identifier letter
+                const rightLetter = document.createElement('div');
+                rightLetter.className = 'row-letter';
+                rightLetter.textContent = row;
+                rowDiv.appendChild(rightLetter);
+                
+                grid.appendChild(rowDiv);
+            });
+        }
+
+        // Render E-Ticket in History view ("Tiket Saya" - always showing active order)
+        function renderHistoryView() {
+            const historyContainer = document.getElementById('history-container');
+            historyContainer.innerHTML = '';
+
+            const activeStatusText = state.ticketStatus === 'ACTIVE' ? 'Aktif' : 'Telah Digunakan';
+            const statusClass = state.ticketStatus === 'ACTIVE' ? 'active' : 'used';
+
+            // History is pre-filled and always active (no before order empty states)
+            historyContainer.innerHTML = `
+                <div class="history-card">
+                    <div class="history-card-header">
+                        <span class="history-card-code">${state.bookingCode}</span>
+                        <span class="history-card-status ${statusClass}">${activeStatusText}</span>
+                    </div>
+                    <div class="history-card-body">
+                        <div class="history-card-poster wireframe-img"></div>
+                        <div class="history-card-details">
+                            <div class="history-card-title">${state.selectedMovie.title}</div>
+                            <div class="history-card-meta">${state.selectedCinema.split(' - ')[0]}</div>
+                            <div class="history-card-meta">${state.selectedDate}, ${state.selectedTime} WIB • ${state.selectedSeats.join(', ')}</div>
+                            <div class="history-card-action" onclick="switchView('eticket')">Buka E-Ticket QR</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --------------------------------------------------
+        // INTERACTIVE STATE CONTROLLERS
+        // --------------------------------------------------
+        
+        // Navigation Switcher between screen files
+        function switchView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.app-view');
+            views.forEach(v => v.style.display = 'none');
+            
+            // Show selected view
+            document.getElementById(`view-${viewId}`).style.display = 'block';
+            state.activeView = viewId;
+
+            // Sync Bottom Navigation Bar visibility based on view type
+            const appNav = document.getElementById('app-nav-bar');
+            if (viewId === 'auth') {
+                appNav.style.display = 'none';
+            } else {
+                appNav.style.display = 'grid';
+                // Active nav tab sync
+                document.querySelectorAll('.app-nav-item').forEach(el => el.classList.remove('active'));
+                if (viewId === 'home') document.getElementById('nav-item-home').classList.add('active');
+                if (viewId === 'history') document.getElementById('nav-item-tickets').classList.add('active');
+            }
+            
+            // Render specific components on access
+            if (viewId === 'home') {
+                renderMovieGrid();
+            } else if (viewId === 'detail') {
+                updateMovieDetailDOM();
+            } else if (viewId === 'seats') {
+                renderSeatsGrid();
+                updateSeatsBillDOM();
+            } else if (viewId === 'payment') {
+                updatePaymentBillDOM();
+            } else if (viewId === 'eticket') {
+                updateETicketDOM();
+            } else if (viewId === 'history') {
+                renderHistoryView();
+            }
+        }
+
+        // Auth form toggles
+        function toggleAuthTab(type) {
+            state.activeTabAuth = type;
+            document.getElementById('tab-login').classList.remove('active');
+            document.getElementById('tab-register').classList.remove('active');
+            
+            if (type === 'login') {
+                document.getElementById('tab-login').classList.add('active');
+                document.getElementById('auth-login-form').style.display = 'block';
+                document.getElementById('auth-register-form').style.display = 'none';
+            } else {
+                document.getElementById('tab-register').classList.add('active');
+                document.getElementById('auth-login-form').style.display = 'none';
+                document.getElementById('auth-register-form').style.display = 'block';
+            }
+        }
+
+        // Auth simulate login
+        function simulateLogin() {
+            state.isLoggedIn = true;
+            switchView('home');
+        }
+
+        // Select Movie - ALWAYS routes to the single hardcoded movie (Garuda di Dadaku)
+        function selectMovie(movieId) {
+            // Simplified navigation - always set selectedMovie to Garuda di Dadaku (State movies 0)
+            state.selectedMovie = state.movies[0];
+            switchView('detail');
+        }
+
+        // Movie detail updates
+        function updateMovieDetailDOM() {
+            document.getElementById('detail-title').textContent = state.selectedMovie.title;
+            document.getElementById('detail-genre').textContent = state.selectedMovie.genre;
+            document.getElementById('detail-duration').textContent = `${state.selectedMovie.duration} Menit`;
+            document.getElementById('detail-rating').textContent = state.selectedMovie.rating;
+            document.getElementById('detail-synopsis').textContent = state.selectedMovie.synopsis;
+
+            // Reset UI components
+            renderDateChips();
+            renderShowtimes();
+            validateScheduleSelection();
+        }
+
+        // Select cinema location dropdown action
+        function updateCinemaInfo() {
+            const selector = document.getElementById('select-cinema');
+            state.selectedCinemaKey = selector.value;
+            
+            if (state.selectedCinemaKey === 'GI_STUDIO1') {
+                state.selectedCinema = 'Grand Indonesia XXI - Studio 1';
+                state.ticketPrice = 50000;
+            } else if (state.selectedCinemaKey === 'PIM_STUDIO2') {
+                state.selectedCinema = 'Pondok Indah Mall 2 XXI - Studio 2';
+                state.ticketPrice = 45000;
+            } else {
+                state.selectedCinema = 'Senayan City XXI - Studio 1';
+                state.ticketPrice = 80000;
+            }
+            
+            // Recalculate bill if seat is already chosen
+            updateSeatsBillDOM();
+        }
+
+        // Schedule check to enable Next screen button
+        function validateScheduleSelection() {
+            const btn = document.getElementById('btn-detail-next');
+            if (state.selectedDate && state.selectedTime) {
+                btn.className = "btn btn-primary btn-accent";
+            } else {
+                btn.className = "btn btn-primary btn-accent btn-disabled";
+            }
+        }
+
+        // Advance to Seat Picker screen
+        function goToSeatsView() {
+            if (state.selectedDate && state.selectedTime) {
+                switchView('seats');
+            }
+        }
+
+        // Handle seat selection toggling
+        function toggleSeatSelection(seatId) {
+            if (state.selectedSeats.includes(seatId)) {
+                // remove seat
+                state.selectedSeats = state.selectedSeats.filter(s => s !== seatId);
+            } else {
+                // limit maximum selection to 6 tickets for compliance sanity
+                if (state.selectedSeats.length >= 6) {
+                    alert('Batas maksimal pemesanan adalah 6 tiket sekaligus.');
+                    return;
+                }
+                state.selectedSeats.push(seatId);
+            }
+            
+            renderSeatsGrid();
+            updateSeatsBillDOM();
+        }
+
+        // Seat selection checkout summaries
+        function updateSeatsBillDOM() {
+            const seatListEl = document.getElementById('seats-selected-list');
+            const priceEl = document.getElementById('seats-total-price');
+            const btn = document.getElementById('btn-seats-next');
+
+            if (state.selectedSeats.length > 0) {
+                seatListEl.textContent = state.selectedSeats.join(', ');
+                const totalCost = state.selectedSeats.length * state.ticketPrice;
+                priceEl.textContent = `Rp${totalCost.toLocaleString('id-ID')}`;
+                btn.className = "btn btn-primary btn-accent";
+            } else {
+                seatListEl.textContent = '-';
+                priceEl.textContent = 'Rp0';
+                btn.className = "btn btn-primary btn-accent btn-disabled";
+            }
+        }
+
+        // Advance to Checkout View
+        function goToPaymentView() {
+            if (state.selectedSeats.length > 0) {
+                switchView('payment');
+            }
+        }
+
+        // Update Payment summary items
+        function updatePaymentBillDOM() {
+            document.getElementById('pay-movie-title').textContent = state.selectedMovie.title;
+            document.getElementById('pay-cinema-info').textContent = state.selectedCinema;
+            document.getElementById('pay-time-info').textContent = `${state.selectedDate} - ${state.selectedTime} WIB`;
+            document.getElementById('pay-seats-list').textContent = state.selectedSeats.join(', ');
+            
+            const qty = state.selectedSeats.length;
+            document.getElementById('pay-ticket-qty').textContent = `Harga Tiket (${qty}x)`;
+            
+            const subtotal = qty * state.ticketPrice;
+            document.getElementById('pay-ticket-subtotal').textContent = `Rp${subtotal.toLocaleString('id-ID')}`;
+            
+            const grandTotal = subtotal + 4000; // 4000 flat service fee
+            document.getElementById('pay-grand-total').textContent = `Rp${grandTotal.toLocaleString('id-ID')}`;
+        }
+
+        // Select payment method toggle class card
+        function selectPaymentMethod(method) {
+            state.activePaymentMethod = method;
+            document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('active'));
+            
+            // Set active class visually
+            event.currentTarget.classList.add('active');
+        }
+
+        // Bypassed mock bank loading processing overlay delay. Routes directly and instantly.
+        function simulatePaymentProcessing() {
+            // Instantly generate unique booking code, set status ACTIVE, and route straight to E-Ticket
+            const randCode = Math.floor(1000 + Math.random() * 9000);
+            const randSeries = Math.floor(10 + Math.random() * 90);
+            state.bookingCode = `BOOKING #NFLX-${randCode}-${randSeries}`;
+            state.ticketStatus = 'ACTIVE'; 
+            
+            switchView('eticket');
+        }
+
+        // Update digital E-Ticket card text
+        function updateETicketDOM() {
+            document.getElementById('ticket-movie-title').textContent = state.selectedMovie.title;
+            document.getElementById('ticket-booking-code').textContent = state.bookingCode;
+            document.getElementById('ticket-cinema').textContent = state.selectedCinema.split(' - ')[0];
+            document.getElementById('ticket-studio').textContent = state.selectedCinema.split(' - ')[1];
+            document.getElementById('ticket-time').textContent = `${state.selectedDate}, ${state.selectedTime} WIB`;
+            document.getElementById('ticket-seats').textContent = state.selectedSeats.join(', ');
+
+            // Sync interactive QR scanner simulation state
+            const statusPill = document.getElementById('ticket-status-pill');
+            const qrBox = document.getElementById('ticket-qr-box');
+
+            if (state.ticketStatus === 'ACTIVE') {
+                statusPill.textContent = 'E-Ticket Aktif';
+                statusPill.className = 'ticket-qr-status';
+                qrBox.innerHTML = `
+                    <div style="text-align:center;">
+                        <span style="font-size:24px;">🔳</span><br>
+                        <span style="font-size:8px; color:var(--text-dark);">[QR AKTIF]</span>
+                    </div>
+                `;
+            } else {
+                statusPill.textContent = 'Telah Digunakan';
+                statusPill.className = 'ticket-qr-status used';
+                qrBox.innerHTML = `
+                    <div style="text-align:center; opacity: 0.35;">
+                        <span style="font-size:24px;">🚫</span><br>
+                        <span style="font-size:8px;">[BATAL/USED]</span>
+                    </div>
+                `;
+            }
+        }
+
+        // Show History tab directly from Bottom Bar
+        function showHistoryFromNav() {
+            switchView('history');
+        }
+
+        // Reset flow back to first screen - maintains active defaults for Tiket Saya
+        function resetFlow() {
+            state.selectedMovie = state.movies[0];
+            state.selectedTime = '14:30';
+            state.selectedSeats = ['E12', 'E13'];
+            state.bookingCode = 'BOOKING #NFLX-7389-91';
+            state.ticketStatus = 'ACTIVE';
+            
+            switchView('auth');
+        }
+    </script>
+</body>
+</html>

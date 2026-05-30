@@ -1,0 +1,87 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 04 - Online Payment (Async Callback) and E-Ticket Issuance
+
+actor "Pelanggan" as Customer
+participant "Customer App" as App
+participant "Payment API" as PaymentAPI
+participant "Payment Service" as PaymentSvc
+participant "Booking Service" as BookingSvc
+participant "Payment Gateway" as Gateway
+participant "Webhook Endpoint" as Webhook
+participant "ETicket Service" as ETicketSvc
+database "Database" as DB
+
+== Inisiasi pembayaran ==
+Customer -> App : Konfirmasi bayar booking
+App -> PaymentAPI : POST /payments {bookingId, method}
+PaymentAPI -> BookingSvc : validateBookingPayable(bookingId)
+BookingSvc -> DB : Check booking status
+DB --> BookingSvc : status=CREATED / invalid
+
+alt Booking tidak valid untuk dibayar
+  BookingSvc --> PaymentAPI : error BOOKING_NOT_PAYABLE
+  PaymentAPI --> App : 409 Conflict
+  App --> Customer : Pembayaran ditolak
+else Booking valid
+  BookingSvc --> PaymentAPI : booking payable
+  PaymentAPI -> PaymentSvc : createPendingPayment(bookingId, amount)
+  PaymentSvc -> DB : Insert payment (status=PENDING)
+  DB --> PaymentSvc : payment created
+  PaymentSvc -> Gateway : createCharge(paymentRef, amount, callbackUrl)
+  Gateway --> PaymentSvc : paymentUrl / va / qr
+  PaymentSvc --> PaymentAPI : payment instruction
+  PaymentAPI --> App : 200 payment instruction
+  App --> Customer : Lanjut ke kanal pembayaran
+end
+
+== Callback dari payment gateway ==
+Gateway -> Webhook : POST /payments/callback {paymentRef, status, signature}
+Webhook -> PaymentSvc : verifyAndProcessCallback(payload)
+PaymentSvc -> DB : Find payment by paymentRef
+DB --> PaymentSvc : payment record
+
+alt Callback duplikat (idempotent)
+  PaymentSvc --> Webhook : already processed
+  Webhook --> Gateway : 200 OK (idempotent)
+else Callback baru
+  alt Signature invalid
+    PaymentSvc --> Webhook : error INVALID_SIGNATURE
+    Webhook --> Gateway : 401 Unauthorized
+  else Signature valid
+    alt status = FAILED
+      PaymentSvc -> DB : Update payment status=FAILED
+      DB --> PaymentSvc : updated
+      PaymentSvc -> BookingSvc : markBookingFailedPayment(bookingId)
+      BookingSvc --> PaymentSvc : done
+      PaymentSvc --> Webhook : processed
+      Webhook --> Gateway : 200 OK
+    else status = PENDING
+      PaymentSvc -> DB : Keep payment status=PENDING
+      DB --> PaymentSvc : unchanged
+      PaymentSvc --> Webhook : processed
+      Webhook --> Gateway : 200 OK
+    else status = SUCCESS
+      PaymentSvc -> DB : Update payment status=SUCCESS
+      DB --> PaymentSvc : updated
+      PaymentSvc -> BookingSvc : markPaid(bookingId)
+      BookingSvc -> DB : Update booking status=PAID
+      DB --> BookingSvc : updated
+      BookingSvc -> ETicketSvc : issueETicket(bookingId)
+      ETicketSvc -> DB : Insert e-ticket (validationStatus=NOT_VALIDATED)
+      DB --> ETicketSvc : e-ticket created
+      ETicketSvc -> BookingSvc : link e-ticket
+      BookingSvc -> DB : Update booking status=TICKET_ISSUED
+      DB --> BookingSvc : updated
+      BookingSvc -> PaymentSvc : e-ticket issued
+      PaymentSvc --> App : notifyPaymentSuccessAndETicket(bookingId)
+      App --> Customer : Tampilkan pembayaran sukses + e-ticket
+      PaymentSvc --> Webhook : processed
+      Webhook --> Gateway : 200 OK
+    end
+  end
+end
+
+@enduml

@@ -1,0 +1,46 @@
+KODE SRS,JENIS,DESKRIPSI KEBUTUHAN (the SRS)
+NFLUX-F-01,Fungsional,Sistem dapat menyediakan fitur registrasi login dan logout akun pelanggan.
+NFLUX-F-02,Fungsional,Sistem dapat memungkinkan pelanggan melihat daftar dan detail film yang sedang tayang.
+NFLUX-F-03,Fungsional,Sistem dapat menampilkan informasi detail film dan jadwal tayangnya di bioskop.
+NFLUX-F-04,Fungsional,Sistem dapat memungkinkan pelanggan memilih lokasi studio tanggal dan jam tayang.
+NFLUX-F-05,Fungsional,Sistem dapat menampilkan denah kursi beserta status ketersediaannya.
+NFLUX-F-06,Fungsional,Sistem dapat memungkinkan pelanggan memilih kursi yang masih tersedia.
+NFLUX-F-07,Fungsional,Sistem dapat memungkinkan pelanggan melakukan pemesanan tiket.
+NFLUX-F-08,Fungsional,Sistem dapat menyediakan fitur pembayaran tiket secara online.
+NFLUX-F-09,Fungsional,Sistem dapat memperbarui status pemesanan dari tiket yang dipesan.
+NFLUX-F-10,Fungsional,Sistem dapat menghasilkan e-ticket setelah pembayaran berhasil.
+NFLUX-F-11,Fungsional,Sistem dapat memungkinkan pelanggan melihat riwayat pemesanan tiket.
+NFLUX-F-12,Fungsional,Sistem dapat memungkinkan admin login ke dalam sistem.
+NFLUX-F-13,Fungsional,Sistem dapat memungkinkan admin mengelola data film dan harga tiketnya.
+NFLUX-F-14,Fungsional,Sistem dapat memungkinkan admin mengelola data studio.
+NFLUX-F-15,Fungsional,Sistem dapat memungkinkan admin mengelola data kursi pada setiap studio.
+NFLUX-F-16,Fungsional,Sistem dapat memungkinkan admin menjadwalkan film di studio pada waktu tertentu.
+NFLUX-F-17,Fungsional,Sistem dapat memungkinkan admin melihat data pengguna aplikasi.
+NFLUX-F-18,Fungsional,Sistem dapat memungkinkan admin melihat data transaksi pemesanan tiket.
+NFLUX-F-19,Fungsional,Sistem dapat menghasilkan laporan transaksi penjualan tiket.
+NFLUX-F-20,Fungsional,Sistem dapat memungkinkan admin memfilter laporan berdasarkan tanggal film studio atau status pembayaran.
+NFLUX-F-21,Fungsional,Sistem dapat memungkinkan admin melakukan export laporan penjualan.
+NFLUX-F-22,Fungsional,Sistem dapat memungkinkan petugas login ke dalam sistem.
+NFLUX-F-23,Fungsional,Sistem menyediakan halaman web mobile untuk petugas melakukan validasi e-ticket melalui QR code.
+NFLUX-F-24,Fungsional,Sistem dapat menyediakan fitur validasi e-ticket pelanggan melalui QR code.
+NFLUX-F-25,Fungsional,Sistem dapat menolak e-ticket yang tidak valid.
+NFLUX-F-26,Fungsional,Sistem dapat memperbarui status tiket setelah berhasil divalidasi.
+NFLUX-NF-01,Nonfungsional,Sistem harus dapat melakukan cold boot aplikasi dalam waktu kurang dari 2 detik.
+NFLUX-NF-02,Nonfungsional,Sistem harus dapat menampilkan daftar film detail film dan jadwal tayang dengan response time maksimal 2 detik pada kondisi normal.
+NFLUX-NF-03,Nonfungsional,Sistem harus dapat memproses pemilihan kursi dan pembuatan pemesanan dengan response time maksimal 3 detik pada kondisi maksimal 500 pengguna aktif secara bersamaan.
+NFLUX-NF-04,Nonfungsional,Sistem harus dapat memvalidasi QR code e-ticket dalam waktu maksimal 2 detik setelah QR code berhasil dipindai.
+NFLUX-NF-05,Nonfungsional,Sistem harus memiliki uptime minimal 99.9% per bulan di luar jadwal maintenance yang diumumkan.
+NFLUX-NF-06,Nonfungsional,Sistem harus menerapkan role-based access control untuk masing-masing role pada aplikasi.
+NFLUX-NF-07,Nonfungsional,Password pengguna harus disimpan menggunakan algoritma hashing sesuai dengan standar OWASP.
+NFLUX-NF-08,Nonfungsional,Sistem harus menggunakan payment gateway yang memenuhi standar PCI DSS untuk pemrosesan pembayaran dengan kartu.
+NFLUX-NF-09,Nonfungsional,Seluruh komunikasi antara client dan server harus menggunakan HTTPS/TLS.
+NFLUX-NF-10,Nonfungsional,Sistem memiliki 2 aplikasi utama: (1) aplikasi pelanggan (mobile) dan (2) web admin bioskop.
+NFLUX-NF-11,Nonfungsional,Petugas bioskop menggunakan web admin bioskop (mode/halaman mobile) khusus untuk validasi e-ticket; tidak ada aplikasi petugas terpisah.
+NFLUX-NF-12,Nonfungsional,Sistem admin bioskop harus dapat diakses melalui web browser modern minimal Google Chrome dan Mozilla Firefox versi terbaru.
+NFLUX-NF-13,Nonfungsional,Aplikasi pelanggan harus dapat berjalan pada perangkat Android dan/atau iOS.
+NFLUX-NF-14,Nonfungsional,Fitur petugas bioskop (validasi e-ticket) harus dapat diakses melalui web mobile responsif pada perangkat Android dan/atau iOS.
+NFLUX-NF-15,Nonfungsional,Alur pemesanan tiket dari memilih film sampai e-ticket terbit tidak boleh lebih dari 6 langkah utama.
+NFLUX-NF-16,Nonfungsional,Aplikasi pelanggan dan web admin bioskop harus memenuhi minimal standar WCAG 2.2 Level AA untuk halaman utama pelanggan terutama halaman daftar film pemilihan kursi pembayaran dan e-ticket.
+NFLUX-NF-17,Nonfungsional,Aplikasi pelanggan harus memiliki tampilan responsif pada perangkat mobile dan tablet.
+NFLUX-NF-18,Nonfungsional,Halaman/fitur petugas bioskop untuk validasi e-ticket harus dioptimalkan untuk tampilan mobile (camera-first) dan tablet.
+NFLUX-NF-19,Nonfungsional,Halaman admin bioskop harus memiliki tampilan responsif pada perangkat desktop dan tablet.

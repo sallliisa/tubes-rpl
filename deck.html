@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPESIFIKASI & ARSITEKTUR REKAYASA PERANGKAT LUNAK</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+
+    :root {
+      --bg-primary: #ffffff;
+      --text-primary: #000000;
+      --text-secondary: #000000;
+      --accent: #000000;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      overflow-x: hidden;
+      font-feature-settings: "kern";
+    }
+
+    /* Global Header & Footer styled monochrome */
+    #global-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e6e6e6;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    #global-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #e6e6e6;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Slides Deck Container */
+    #slides-deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* Slide Layout styling */
+    .slide {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 100px 80px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      scroll-snap-align: start;
+      overflow: hidden;
+    }
+
+    /* Figma-like Auto Layout Row/Col containers */
+    .slide-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      max-width: 1100px;
+    }
+
+    /* Predefined column split container styles */
+    .columns-container {
+      display: flex;
+      width: 100%;
+      gap: 40px;
+      justify-content: space-between;
+      align-items: stretch;
+    }
+
+    .column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 32px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #000000;
+      border-radius: 24px;
+    }
+
+    /* Element Typographies and Styles */
+    h1.element.title {
+      font-size: 64px;
+      font-weight: 340; /* variable display-lg weight axis */
+      line-height: 1.10;
+      letter-spacing: -0.96px;
+      text-align: center;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    p.element.subtitle {
+      font-size: 24px;
+      font-weight: 330; /* optical body-lg weight */
+      color: var(--text-secondary);
+      text-align: center;
+      max-width: 800px;
+      line-height: 1.40;
+      letter-spacing: -0.26px;
+    }
+
+    h2.element.heading {
+      font-size: 36px;
+      font-weight: 540; /* optical headline weight */
+      letter-spacing: -0.26px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    p.element.body-text {
+      font-size: 18px;
+      font-weight: 320; /* optical body default weight */
+      color: var(--text-secondary);
+      line-height: 1.45;
+      letter-spacing: -0.26px;
+    }
+
+    /* Visual Components */
+    .element.shape {
+      display: block;
+      width: 100%;
+      height: 8px;
+      background: #000000;
+      border-radius: 50px;
+      margin: 16px 0;
+    }
+
+    .element.image-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #000000;
+    }
+
+    .element.image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Printer stylesheet */
+    @media print {
+      body { background-color: #ffffff; }
+      .slide {
+        page-break-after: always;
+        width: 100vw;
+        height: 100vh;
+      }
+      #global-header, #global-footer { position: absolute; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header Config -->
+  <header id="global-header" data-enabled="true">
+    <div class="header-logo">NFLUX SYSTEM</div>
+    <div class="header-project">SPESIFIKASI & ARSITEKTUR REKAYASA PERANGKAT LUNAK</div>
+  </header>
+
+  <!-- Slides Deck -->
+  <main id="slides-deck">
+    <!-- Slide: slide-1 -->
+    <section class="slide" id="slide-1" data-layout="title" style="background-color: var(--block-lilac); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: center; align-items: center; gap: 24px; padding: 0px;">
+        <h1 class="element title" id="el-s1-title" style="font-size: 72px; text-align: center; width: 100%;">NFLUX</h1>
+        <p class="element subtitle" id="el-s1-subtitle" style="font-size: 24px; text-align: center; width: 100%;">Sistem Pemesanan Tiket Bioskop Terintegrasi berdasar Standar RPL</p>
+        <div class="element shape" id="el-s1-divider" style="width: 120px; height: 6px; background-color: var(--primary); margin: 24px 0px 0px 0px;"></div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-2 -->
+    <section class="slide" id="slide-2" data-layout="split" style="background-color: var(--block-cream); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s2-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s2-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s2-col1-h" style="font-size: 24px;">Tantangan Tradisional</h2>
+        <p class="element body-text" id="el-s2-col1-p" style="font-size: 15px;">▪ Antrean fisik panjang di loket pada jam sibuk bioskop.</p>
+        <p class="element body-text" id="el-s2-col1-p2" style="font-size: 15px;">▪ Tingginya risiko bentrok/double-booking kursi studio.</p>
+        <p class="element body-text" id="el-s2-col1-p3" style="font-size: 15px;">▪ Rekapitulasi penjualan manual lambat &amp; rawan kesalahan.</p>
+        </div>
+        <div class="column" id="el-s2-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s2-col2-h" style="font-size: 24px;">Solusi Terpadu NFLUX</h2>
+        <p class="element body-text" id="el-s2-col2-p" style="font-size: 15px;">▪ Pemesanan mandiri aman via aplikasi mobile penonton.</p>
+        <p class="element body-text" id="el-s2-col2-p2" style="font-size: 15px;">▪ Concurrency control berbasis Seat Lock TTL waktu nyata.</p>
+        <p class="element body-text" id="el-s2-col2-p3" style="font-size: 15px;">▪ Dashboard admin &amp; pemindai e-ticket QR-code petugas.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-4 -->
+    <section class="slide" id="slide-4" data-layout="split" style="background-color: var(--canvas); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s4-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s4-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: var(--surface-soft); border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s4-col1-h" style="font-size: 24px;">Customer Land</h2>
+        <p class="element body-text" id="el-s4-col1-p" style="font-size: 15px;">▪ UC_Register &amp; UC_CustomerAuth (Registrasi/Login)</p>
+        <p class="element body-text" id="el-s4-col1-p2" style="font-size: 15px;">▪ UC_ViewMovies &amp; UC_SelectSchedule (Peta Film &amp; Jadwal)</p>
+        <p class="element body-text" id="el-s4-col1-p3" style="font-size: 15px;">▪ UC_BookTicket, UC_SelectSeat, UC_Pay (Checkout)</p>
+        </div>
+        <div class="column" id="el-s4-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: var(--surface-soft); border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s4-col2-h" style="font-size: 24px;">Operational Land</h2>
+        <p class="element body-text" id="el-s4-col2-p" style="font-size: 15px;">▪ UC_ManageMovies &amp; UC_ManageSchedules (Admin Catalog)</p>
+        <p class="element body-text" id="el-s4-col2-p2" style="font-size: 15px;">▪ UC_GenerateReports &amp; UC_ExportReports (Admin Audit)</p>
+        <p class="element body-text" id="el-s4-col2-p3" style="font-size: 15px;">▪ UC_ValidateQR &amp; UC_UpdateTicketStatus (Staff Scan)</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-3 -->
+    <section class="slide" id="slide-3" data-layout="grid" style="background-color: var(--block-mint); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s3-cols" style="width: 100%; gap: 24px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s3-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s3-col1-h" style="font-size: 22px;">1. Pelanggan (Mobile)</h2>
+        <p class="element body-text" id="el-s3-col1-p" style="font-size: 14.5px;">Memesan tiket, melihat denah kursi studio, melakukan pembayaran digital secara online, serta memantau riwayat e-ticket.</p>
+        </div>
+        <div class="column" id="el-s3-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s3-col2-h" style="font-size: 22px;">2. Admin Bioskop (Web)</h2>
+        <p class="element body-text" id="el-s3-col2-p" style="font-size: 14.5px;">Mengelola database katalog film, harga tiket, studio, kursi, jadwal penayangan, serta melakukan ekspor laporan transaksi.</p>
+        </div>
+        <div class="column" id="el-s3-col3" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s3-col3-h" style="font-size: 22px;">3. Petugas Bioskop (Mobile Web)</h2>
+        <p class="element body-text" id="el-s3-col3-p" style="font-size: 14.5px;">Melakukan login khusus shift, memindai QR code e-ticket secara camera-first, melakukan validasi instan, dan menolak tiket invalid.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-5 -->
+    <section class="slide" id="slide-5" data-layout="split" style="background-color: var(--block-pink); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s5-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s5-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s5-col1-h" style="font-size: 24px;">Aktivitas Pelanggan (F-01 s/d F-11)</h2>
+        <p class="element body-text" id="el-s5-col1-p" style="font-size: 15px;">▪ NFLUX-F-01 s/d 03: Registrasi, login, film tayang &amp; detail.</p>
+        <p class="element body-text" id="el-s5-col1-p2" style="font-size: 15px;">▪ NFLUX-F-04 s/d 06: Pilih tanggal/jam, denah kursi interaktif.</p>
+        <p class="element body-text" id="el-s5-col1-p3" style="font-size: 15px;">▪ NFLUX-F-07 s/d 11: Booking draft, bayar online, &amp; e-ticket.</p>
+        </div>
+        <div class="column" id="el-s5-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s5-col2-h" style="font-size: 24px;">Operasional Admin (F-12 s/d F-21)</h2>
+        <p class="element body-text" id="el-s5-col2-p" style="font-size: 15px;">▪ NFLUX-F-13 s/d 15: Database film, studio, &amp; denah kursi.</p>
+        <p class="element body-text" id="el-s5-col2-p2" style="font-size: 15px;">▪ NFLUX-F-16 s/d 18: Scheduler jadwal &amp; monitoring transaksi.</p>
+        <p class="element body-text" id="el-s5-col2-p3" style="font-size: 15px;">▪ NFLUX-F-19 s/d 21: Rekapitulasi laporan &amp; ekspor Excel/CSV.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-6 -->
+    <section class="slide" id="slide-6" data-layout="split" style="background-color: var(--block-coral); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s6-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s6-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s6-col1-h" style="font-size: 24px;">Scan QR Petugas (F-22 s/d F-26)</h2>
+        <p class="element body-text" id="el-s6-col1-p" style="font-size: 15px;">▪ NFLUX-F-23: Antarmuka mobile-web responsif khusus petugas.</p>
+        <p class="element body-text" id="el-s6-col1-p2" style="font-size: 15px;">▪ NFLUX-F-24 s/d 25: Scan QR-code camera-first &amp; tolak tiket palsu.</p>
+        <p class="element body-text" id="el-s6-col1-p3" style="font-size: 15px;">▪ NFLUX-F-26: Update database tiket terpakai secara real-time.</p>
+        </div>
+        <div class="column" id="el-s6-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s6-col2-h" style="font-size: 24px;">Kendali Concurrency (Seat Lock)</h2>
+        <p class="element body-text" id="el-s6-col2-p" style="font-size: 15px;">▪ Mencegah double-booking kursi konkuren di studio yang sama.</p>
+        <p class="element body-text" id="el-s6-col2-p2" style="font-size: 15px;">▪ Sistem mengunci kursi selama 10 menit (TTL) saat draf dibuat.</p>
+        <p class="element body-text" id="el-s6-col2-p3" style="font-size: 15px;">▪ Otomatis melepaskan lock jika transaksi kadaluwarsa/batal.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-7 -->
+    <section class="slide" id="slide-7" data-layout="split" style="background-color: var(--block-navy); color: #ffffff;">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s7-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s7-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px;">
+          <h2 class="element heading" id="el-s7-col1-h" style="font-size: 24px; color: #ffffff;">Performa (NF-01 s/d NF-05)</h2>
+        <p class="element body-text" id="el-s7-col1-p" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ Cold Boot: Waktu booting awal aplikasi mobile &lt; 2 detik.</p>
+        <p class="element body-text" id="el-s7-col1-p2" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ Response Time: Maks 2s load catalog &amp; maks 2s validasi QR.</p>
+        <p class="element body-text" id="el-s7-col1-p3" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ Concurrency: Seat lock &lt; 3 detik di bawah beban 500 CCU.</p>
+        </div>
+        <div class="column" id="el-s7-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 24px;">
+          <h2 class="element heading" id="el-s7-col2-h" style="font-size: 24px; color: #ffffff;">Keamanan (NF-06 s/d NF-09)</h2>
+        <p class="element body-text" id="el-s7-col2-p" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ RBAC: Pembagian hak akses logis antar-aktor secara ketat.</p>
+        <p class="element body-text" id="el-s7-col2-p2" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ Hashing: Password diamankan dengan hash standar OWASP.</p>
+        <p class="element body-text" id="el-s7-col2-p3" style="font-size: 15px; color: rgba(255,255,255,0.9);">▪ PCI DSS &amp; HTTPS: Payment gateway andal &amp; SSL terenkripsi.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-8 -->
+    <section class="slide" id="slide-8" data-layout="split" style="background-color: var(--block-lime); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s8-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s8-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s8-col1-h" style="font-size: 24px;">Dukungan Platform</h2>
+        <p class="element body-text" id="el-s8-col1-p" style="font-size: 15px;">▪ Aplikasi pelanggan berjalan lancar di Android &amp; iOS.</p>
+        <p class="element body-text" id="el-s8-col1-p2" style="font-size: 15px;">▪ Web admin dapat diakses di Chrome &amp; Firefox terbaru.</p>
+        <p class="element body-text" id="el-s8-col1-p3" style="font-size: 15px;">▪ Scanner petugas terintegrasi dalam mode responsif web mobile.</p>
+        </div>
+        <div class="column" id="el-s8-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s8-col2-h" style="font-size: 24px;">Aksesibilitas &amp; UX</h2>
+        <p class="element body-text" id="el-s8-col2-p" style="font-size: 15px;">▪ Alur Pemesanan: Maksimal 6 langkah utama hingga e-ticket terbit.</p>
+        <p class="element body-text" id="el-s8-col2-p2" style="font-size: 15px;">▪ WCAG 2.2 AA: Standar kontras warna &amp; navigasi terpenuhi.</p>
+        <p class="element body-text" id="el-s8-col2-p3" style="font-size: 15px;">▪ Desain responsif teroptimalisasi penuh untuk tablet &amp; mobile.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-9 -->
+    <section class="slide" id="slide-9" data-layout="split" style="background-color: var(--canvas); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s9-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s9-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: var(--surface-soft); border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s9-col1-h" style="font-size: 24px;">Katalog, Studio &amp; User</h2>
+        <p class="element body-text" id="el-s9-col1-p" style="font-size: 15px;">▪ User (Abstract): Diwariskan ke Admin, Staff, dan Customer.</p>
+        <p class="element body-text" id="el-s9-col1-p2" style="font-size: 15px;">▪ Movie: Menyimpan poster, judul, rating, &amp; durasi film.</p>
+        <p class="element body-text" id="el-s9-col1-p3" style="font-size: 15px;">▪ Studio &amp; Seat: Nama studio, tipe, kapasitas, &amp; layout kursi.</p>
+        </div>
+        <div class="column" id="el-s9-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: var(--surface-soft); border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s9-col2-h" style="font-size: 24px;">Reservasi, Bayar &amp; Tiket</h2>
+        <p class="element body-text" id="el-s9-col2-p" style="font-size: 15px;">▪ Schedule: Waktu tayang film pada studio &amp; harga dasar tiket.</p>
+        <p class="element body-text" id="el-s9-col2-p2" style="font-size: 15px;">▪ Booking &amp; Payment: Kode transaksi, status bayar, &amp; gatewayRef.</p>
+        <p class="element body-text" id="el-s9-col2-p3" style="font-size: 15px;">▪ ETicket: Menyimpan kode QR unik &amp; status verifikasi petugas.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide: slide-10 -->
+    <section class="slide" id="slide-10" data-layout="split" style="background-color: var(--block-lilac); color: var(--ink);">
+      <div class="slide-content" style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; padding: 20px;">
+        <div class="columns-container" id="el-s10-cols" style="width: 100%; gap: 32px; justify-content: space-between; align-items: stretch; display: flex;">
+          <div class="column" id="el-s10-col1" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s10-col1-h" style="font-size: 24px;">Pengujian Black Box</h2>
+        <p class="element body-text" id="el-s10-col1-p" style="font-size: 15px;">▪ Verifikasi 45 Butir Uji (DUPL-01 s/d DUPL-14).</p>
+        <p class="element body-text" id="el-s10-col1-p2" style="font-size: 15px;">▪ Uji fungsionalitas penonton, admin, &amp; scan petugas sukses.</p>
+        <p class="element body-text" id="el-s10-col1-p3" style="font-size: 15px;">▪ Uji stres response time &amp; enkripsi TLS lolos kriteria.</p>
+        </div>
+        <div class="column" id="el-s10-col2" style="flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 32px; background-color: #ffffff; border: 1px solid #000000; border-radius: 24px;">
+          <h2 class="element heading" id="el-s10-col2-h" style="font-size: 24px;">Rangkuman &amp; Penutup</h2>
+        <p class="element body-text" id="el-s10-col2-p" style="font-size: 15px;">▪ NFLUX: Ekosistem bioskop modern yang andal &amp; responsif.</p>
+        <p class="element body-text" id="el-s10-col2-p2" style="font-size: 15px;">▪ Keamanan data terjamin sesuai standar rekayasa industri.</p>
+        <p class="element body-text" id="el-s10-col2-p3" style="font-size: 15px; font-weight: 700; color: var(--ink);">Terima Kasih! Apakah ada pertanyaan?</p>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer Config -->
+  <footer id="global-footer" data-enabled="true">
+    <div class="footer-left">SLIDES EDITOR APP - PRESENTASI SISTEM NFLUX</div>
+    <div class="footer-right">© 2026 REKAYASA PERANGKAT LUNAK</div>
+  </footer>
+
+</body>
+</html>

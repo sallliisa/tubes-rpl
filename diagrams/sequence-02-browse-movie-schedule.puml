@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 02 - Browse Movie and View Schedule
+
+actor "Pelanggan" as Customer
+participant "Customer App" as App
+participant "Catalog API" as CatalogAPI
+participant "Movie Service" as MovieSvc
+participant "Schedule Service" as ScheduleSvc
+database "Database" as DB
+
+== Lihat daftar film tayang ==
+Customer -> App : Buka halaman daftar film
+App -> CatalogAPI : GET /movies?status=now_showing
+CatalogAPI -> MovieSvc : getNowShowingMovies()
+MovieSvc -> DB : Query movies NOW_SHOWING
+DB --> MovieSvc : movie list
+MovieSvc --> CatalogAPI : movie list
+CatalogAPI --> App : 200 movies
+App --> Customer : Tampilkan daftar film
+
+== Lihat detail film + jadwal ==
+Customer -> App : Pilih film
+App -> CatalogAPI : GET /movies/{movieId}
+CatalogAPI -> MovieSvc : getMovieDetail(movieId)
+MovieSvc -> DB : Query movie by id
+DB --> MovieSvc : movie / null
+
+alt Film tidak ditemukan / tidak aktif
+  MovieSvc --> CatalogAPI : error MOVIE_NOT_AVAILABLE
+  CatalogAPI --> App : 404/410
+  App --> Customer : Film tidak tersedia
+else Film tersedia
+  MovieSvc --> CatalogAPI : movie detail
+  CatalogAPI -> ScheduleSvc : getSchedules(movieId, date, studio)
+  ScheduleSvc -> DB : Query schedules OPEN/SCHEDULED
+  DB --> ScheduleSvc : schedule list / empty
+
+  alt Jadwal kosong
+    ScheduleSvc --> CatalogAPI : empty schedule list
+    CatalogAPI --> App : 200 detail + [] jadwal
+    App --> Customer : Detail film, jadwal belum tersedia
+  else Jadwal tersedia
+    ScheduleSvc --> CatalogAPI : schedules
+    CatalogAPI --> App : 200 detail + schedules
+    App --> Customer : Detail film + jadwal tayang
+  end
+end
+
+@enduml

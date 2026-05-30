@@ -1,0 +1,84 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 06 - Admin Schedule Management and Sales Report Export
+
+actor "Admin Bioskop" as Admin
+participant "Admin Web" as AdminWeb
+participant "Admin API" as AdminAPI
+participant "Auth Service" as AuthSvc
+participant "Schedule Service" as ScheduleSvc
+participant "Reporting Service" as ReportSvc
+database "Database" as DB
+participant "File Export Service" as ExportSvc
+
+== Admin login ==
+Admin -> AdminWeb : Input credential
+AdminWeb -> AdminAPI : POST /admin/auth/login
+AdminAPI -> AuthSvc : authenticateAdmin()
+AuthSvc -> DB : Verify user + role
+DB --> AuthSvc : valid/invalid
+
+alt Bukan role admin / credential salah
+  AuthSvc --> AdminAPI : error UNAUTHORIZED
+  AdminAPI --> AdminWeb : 401/403
+  AdminWeb --> Admin : Akses ditolak
+else Login sukses
+  AuthSvc --> AdminAPI : admin token/session
+  AdminAPI --> AdminWeb : 200 OK
+  AdminWeb --> Admin : Masuk dashboard
+end
+
+== Kelola jadwal tayang ==
+Admin -> AdminWeb : Tambah/ubah jadwal
+AdminWeb -> AdminAPI : POST/PUT /admin/schedules
+AdminAPI -> AuthSvc : authorize(role=ADMIN)
+AuthSvc --> AdminAPI : authorized
+AdminAPI -> ScheduleSvc : createOrUpdateSchedule(payload)
+ScheduleSvc -> DB : Check studio & movie exists
+DB --> ScheduleSvc : exists
+ScheduleSvc -> DB : Check time conflict
+DB --> ScheduleSvc : conflict / no conflict
+
+alt Jadwal bentrok
+  ScheduleSvc --> AdminAPI : error SCHEDULE_CONFLICT
+  AdminAPI --> AdminWeb : 409 Conflict
+  AdminWeb --> Admin : Jadwal bentrok
+else Jadwal valid
+  ScheduleSvc -> DB : Upsert schedule (status=SCHEDULED/OPEN)
+  DB --> ScheduleSvc : saved
+  ScheduleSvc --> AdminAPI : success
+  AdminAPI --> AdminWeb : 200/201
+  AdminWeb --> Admin : Jadwal tersimpan
+end
+
+== Generate, filter, dan export laporan ==
+Admin -> AdminWeb : Pilih filter (tanggal/film/studio/status bayar)
+AdminWeb -> AdminAPI : GET /admin/reports/transactions?filter
+AdminAPI -> AuthSvc : authorize(role=ADMIN)
+AuthSvc --> AdminAPI : authorized
+AdminAPI -> ReportSvc : generateTransactionReport(filter)
+ReportSvc -> DB : Query transaksi by filter
+DB --> ReportSvc : rows / empty
+
+alt Hasil kosong
+  ReportSvc --> AdminAPI : report data empty
+  AdminAPI --> AdminWeb : 200 empty report
+  AdminWeb --> Admin : Tidak ada data
+else Hasil tersedia
+  ReportSvc --> AdminAPI : report data
+  AdminAPI --> AdminWeb : 200 report data
+  AdminWeb --> Admin : Preview laporan
+
+  Admin -> AdminWeb : Klik export (PDF/XLSX)
+  AdminWeb -> AdminAPI : POST /admin/reports/export {filter, format}
+  AdminAPI -> ReportSvc : prepareReportExport(filter, format)
+  ReportSvc -> ExportSvc : buildFile(reportData, format)
+  ExportSvc --> ReportSvc : FileRef(url, mimeType)
+  ReportSvc --> AdminAPI : export file reference
+  AdminAPI --> AdminWeb : 200 download URL
+  AdminWeb --> Admin : Unduh laporan
+end
+
+@enduml

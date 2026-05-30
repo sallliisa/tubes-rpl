@@ -1,0 +1,68 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 01 - Customer Authentication (Register, Login, Logout)
+
+actor "Pelanggan" as Customer
+participant "Customer App" as App
+participant "Auth API" as AuthAPI
+participant "User Service" as UserSvc
+database "Database" as DB
+
+== Registrasi ==
+Customer -> App : Input data registrasi
+App -> AuthAPI : POST /auth/register
+AuthAPI -> UserSvc : register(name, email, password)
+UserSvc -> DB : Check email exists
+DB --> UserSvc : exists / not exists
+
+alt Email sudah terdaftar
+  UserSvc --> AuthAPI : error DUPLICATE_EMAIL
+  AuthAPI --> App : 409 Duplicate email
+  App --> Customer : Tampilkan gagal registrasi
+else Email valid dan baru
+  UserSvc -> DB : Insert user (passwordHash)
+  DB --> UserSvc : user created
+  UserSvc --> AuthAPI : registration success
+  AuthAPI --> App : 201 Created
+  App --> Customer : Registrasi berhasil
+end
+
+== Login ==
+Customer -> App : Input email + password
+App -> AuthAPI : POST /auth/login
+AuthAPI -> UserSvc : login(email, password)
+UserSvc -> DB : Get user by email
+DB --> UserSvc : user / not found
+
+alt Kredensial invalid
+  UserSvc --> AuthAPI : error INVALID_CREDENTIAL
+  AuthAPI --> App : 401 Unauthorized
+  App --> Customer : Login gagal
+else Kredensial valid
+  UserSvc -> DB : Update lastLoginAt
+  DB --> UserSvc : updated
+  UserSvc --> AuthAPI : auth token/session
+  AuthAPI --> App : 200 token/session
+  App --> Customer : Login berhasil
+end
+
+== Logout ==
+Customer -> App : Klik logout
+App -> AuthAPI : POST /auth/logout (token/session)
+AuthAPI -> UserSvc : invalidateSession(token)
+
+alt Token/session tidak valid
+  UserSvc --> AuthAPI : error INVALID_SESSION
+  AuthAPI --> App : 401 Unauthorized
+  App --> Customer : Sesi tidak valid
+else Token/session valid
+  UserSvc -> DB : Mark session revoked
+  DB --> UserSvc : revoked
+  UserSvc --> AuthAPI : logout success
+  AuthAPI --> App : 200 OK
+  App --> Customer : Logout berhasil
+end
+
+@enduml

@@ -1,0 +1,197 @@
+@startuml
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide circle
+
+class StaffScannerWebView <<boundary>> {
+  +scanQRCode(): String
+  +sendValidationRequest(qrCode: String): Boolean
+}
+
+package "User Management" {
+  abstract class User {
+    +id: UUID
+    +name: String
+    +email: String
+    +passwordHash: String
+    +lastLoginAt: DateTime
+    +login(password: String): Boolean
+    +logout(): void
+  }
+
+  class Customer {
+    +createBooking(schedule: Schedule): Booking
+    +viewBookingHistory(): List<Booking>
+  }
+  class Admin {
+    +manageMovie(movie: Movie): void
+    +manageSchedule(schedule: Schedule): void
+  }
+  class Staff {
+    +validateETicket(ticket: ETicket): Boolean
+  }
+
+  User <|-- Customer
+  User <|-- Admin
+  User <|-- Staff
+}
+
+package "Cinema Catalog & Scheduling" {
+  class Movie {
+    +id: UUID
+    +title: String
+    +durationMin: Integer
+    +rating: String
+    +synopsis: Text
+    +status: MovieStatus
+    +isNowShowing(): Boolean
+  }
+
+  class Studio {
+    +id: UUID
+    +name: String
+    +type: String
+    +capacity: Integer
+    +isSeatAvailable(seat: Seat, schedule: Schedule): Boolean
+  }
+
+  class Seat {
+    +id: UUID
+    +rowLabel: String
+    +number: Integer
+    +seatType: String
+    +label(): String
+  }
+
+  class Schedule {
+    +id: UUID
+    +startAt: DateTime
+    +endAt: DateTime
+    +basePrice: Decimal
+    +status: ScheduleStatus
+    +isBookable(now: DateTime): Boolean
+  }
+}
+
+package "Booking & Ticketing" {
+  class Booking {
+    +id: UUID
+    +bookingCode: String
+    +bookedAt: DateTime
+    +status: BookingStatus
+    +totalAmount: Decimal
+    +addSeat(seat: Seat, price: Decimal): void
+    +calculateTotal(): Decimal
+    +markPaid(): void
+    +issueETicket(): ETicket
+    +cancel(): void
+    +expire(): void
+    +generateReport(filter: String): ReportData
+    +exportReport(format: String): FileRef
+  }
+
+  class BookingSeat {
+    +id: UUID
+    +priceAtBooking: Decimal
+    +subtotal(): Decimal
+  }
+
+  class Payment {
+    +id: UUID
+    +method: PaymentMethod
+    +amount: Decimal
+    +status: PaymentStatus
+    +paidAt: DateTime
+    +gatewayRef: String
+    +process(): Boolean
+    +markSuccess(gatewayRef: String): void
+    +markFailed(): void
+  }
+
+  class ETicket {
+    +id: UUID
+    +qrCode: String
+    +issuedAt: DateTime
+    +validationStatus: TicketValidationStatus
+    +validatedAt: DateTime
+    +generateQRCode(): String
+    +validateBy(staff: Staff): Boolean
+    +markUsed(): void
+  }
+}
+
+class ReportData <<ValueObject>> {
+  +totalTransactions: Integer
+  +totalRevenue: Decimal
+  +generatedAt: DateTime
+}
+
+class FileRef <<ValueObject>> {
+  +fileName: String
+  +mimeType: String
+  +url: String
+}
+
+enum BookingStatus {
+  CREATED
+  PAID
+  TICKET_ISSUED
+  USED
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum TicketValidationStatus {
+  NOT_VALIDATED
+  VALID
+  USED
+  REJECTED
+}
+
+enum MovieStatus {
+  NOW_SHOWING
+  COMING_SOON
+  ENDED
+}
+
+enum ScheduleStatus {
+  SCHEDULED
+  OPEN
+  CLOSED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  DEBIT_CARD
+  E_WALLET
+  VIRTUAL_ACCOUNT
+  QRIS
+}
+
+Movie "1" -- "0..*" Schedule : has
+Studio "1" -- "0..*" Seat : contains
+Studio "1" -- "0..*" Schedule : hosts
+
+Customer "1" -- "0..*" Booking : creates
+Schedule "1" -- "0..*" Booking : for
+
+Booking "1" -- "1..*" BookingSeat : contains
+BookingSeat "*" -- "1" Seat : references
+
+Booking "1" -- "0..1" Payment : paid by
+Booking "1" -- "0..1" ETicket : issues
+
+Staff "1" -- "0..*" ETicket : validates >
+ETicket "0..1" --> "1" Staff : validatedBy
+StaffScannerWebView ..> Staff : used by
+StaffScannerWebView ..> ETicket : validates QR for
+
+@enduml

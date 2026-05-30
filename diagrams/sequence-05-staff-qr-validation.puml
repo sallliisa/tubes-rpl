@@ -1,0 +1,55 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 05 - Staff QR Validation at Gate
+
+actor "Petugas Bioskop" as Staff
+participant "Staff Mobile Web" as StaffWeb
+participant "Validation API" as ValidationAPI
+participant "ETicket Service" as ETicketSvc
+participant "Booking Service" as BookingSvc
+database "Database" as DB
+
+== Scan dan validasi QR ==
+Staff -> StaffWeb : Scan QR code e-ticket
+StaffWeb -> ValidationAPI : POST /tickets/validate {qrCode}
+ValidationAPI -> ETicketSvc : validateQRCode(qrCode)
+ETicketSvc -> DB : Find e-ticket by qrCode
+DB --> ETicketSvc : ticket / null
+
+alt QR tidak ditemukan / format tidak valid
+  ETicketSvc --> ValidationAPI : error INVALID_QR
+  ValidationAPI --> StaffWeb : 404/422 Rejected
+  StaffWeb --> Staff : Tiket ditolak
+else QR valid
+  ETicketSvc -> DB : Get validationStatus + bookingId
+  DB --> ETicketSvc : ticket data
+
+  alt Tiket sudah USED
+    ETicketSvc --> ValidationAPI : error TICKET_ALREADY_USED
+    ValidationAPI --> StaffWeb : 409 Rejected
+    StaffWeb --> Staff : Tiket sudah digunakan
+  else Booking EXPIRED/CANCELLED
+    ETicketSvc -> BookingSvc : checkBookingStatus(bookingId)
+    BookingSvc -> DB : Query booking
+    DB --> BookingSvc : EXPIRED/CANCELLED
+    BookingSvc --> ETicketSvc : not valid for entry
+    ETicketSvc --> ValidationAPI : error TICKET_NOT_ELIGIBLE
+    ValidationAPI --> StaffWeb : 409 Rejected
+    StaffWeb --> Staff : Tiket tidak berlaku
+  else Tiket valid untuk masuk
+    ETicketSvc -> BookingSvc : checkBookingStatus(bookingId)
+    BookingSvc -> DB : Query booking
+    DB --> BookingSvc : TICKET_ISSUED
+    BookingSvc --> ETicketSvc : entry allowed
+    ETicketSvc -> DB : Update validationStatus=USED, validatedAt=now
+    ETicketSvc -> DB : Update booking status=USED
+    DB --> ETicketSvc : updated
+    ETicketSvc --> ValidationAPI : validation success
+    ValidationAPI --> StaffWeb : 200 Valid
+    StaffWeb --> Staff : Tiket valid, pelanggan masuk
+  end
+end
+
+@enduml

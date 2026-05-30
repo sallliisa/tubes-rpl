@@ -1,0 +1,38 @@
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultTextAlignment center
+skinparam wrapWidth 220
+
+cloud "Internet" as Internet
+
+node "Admin Client\nWeb Browser" as AdminClient
+node "Staff Client\nMobile Web (Browser)" as StaffClient
+node "Customer Client\nMobile App" as CustomerClient
+
+node "Cloud / Data Center" as Cloud {
+  node "Application Server" as AppServer {
+    artifact "API Layer\n(HTTPS Endpoint)" as ApiLayer
+    artifact "Core Services\n(Auth, Booking, Schedule, Ticketing)" as CoreServices
+    artifact "Reporting Module" as ReportingModule
+  }
+
+  database "Database" as MainDB
+
+}
+
+cloud "Payment Gateway\n(External)" as PaymentGateway
+
+AdminClient --> Internet
+StaffClient --> Internet
+CustomerClient --> Internet
+
+Internet --> ApiLayer : HTTPS/TLS
+ApiLayer --> CoreServices
+ApiLayer --> ReportingModule
+
+CoreServices --> MainDB
+ReportingModule --> MainDB
+CoreServices --> PaymentGateway
+
+@enduml

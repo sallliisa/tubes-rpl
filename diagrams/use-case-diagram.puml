@@ -1,0 +1,75 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "Pelanggan" as Customer
+actor "Petugas Bioskop" as Staff
+actor "Admin Bioskop" as Admin
+
+rectangle "NFLUX" as System {
+  package "Customer Land" as CustomerArea {
+    usecase "Registrasi" as UC_Register
+    usecase "Login/Logout" as UC_CustomerAuth
+    usecase "Lihat Daftar & Detail Film" as UC_ViewMovies
+    usecase "Pesan Tiket" as UC_BookTicket
+    usecase "Lihat Riwayat Pemesanan" as UC_History
+
+    usecase "Pilih Jadwal" as UC_SelectSchedule
+    usecase "Pilih Kursi" as UC_SelectSeat
+    usecase "Bayar Tiket Online" as UC_Pay
+    usecase "Terima E-Ticket" as UC_Eticket
+  }
+
+  package "Area Petugas" as StaffArea {
+    usecase "Login" as UC_StaffLogin
+    usecase "Validasi E-Ticket (QR)" as UC_ValidateQR
+    usecase "Update Status Tiket\n(Setelah Validasi)" as UC_UpdateTicketStatus
+    usecase "Tolak Tiket Tidak Valid" as UC_RejectInvalid
+  }
+
+  package "Admin Land" as AdminArea {
+    usecase "Login" as UC_AdminLogin
+    usecase "Kelola Film & Harga" as UC_ManageMovies
+    usecase "Kelola Studio & Kursi" as UC_ManageStudioSeats
+    usecase "Kelola Jadwal Tayang" as UC_ManageSchedules
+    usecase "Lihat Data Pengguna" as UC_ViewUsers
+    usecase "Lihat Data Transaksi" as UC_ViewTransactions
+    usecase "Buat & Filter Laporan" as UC_GenerateReports
+    usecase "Export Laporan" as UC_ExportReports
+  }
+}
+
+Customer --> UC_Register
+Customer --> UC_CustomerAuth
+Customer --> UC_ViewMovies
+Customer --> UC_BookTicket
+Customer --> UC_History
+
+Staff --> UC_StaffLogin
+Staff --> UC_ValidateQR
+
+Admin --> UC_AdminLogin
+Admin --> UC_ManageMovies
+Admin --> UC_ManageStudioSeats
+Admin --> UC_ManageSchedules
+Admin --> UC_ViewUsers
+Admin --> UC_ViewTransactions
+Admin --> UC_GenerateReports
+
+UC_BookTicket ..> UC_SelectSchedule : <<include>>
+UC_BookTicket ..> UC_SelectSeat : <<include>>
+UC_BookTicket ..> UC_Pay : <<include>>
+UC_BookTicket ..> UC_Eticket : <<include>>
+
+UC_ValidateQR ..> UC_UpdateTicketStatus : <<include>>
+UC_RejectInvalid ..> UC_ValidateQR : <<extend>>
+
+UC_ExportReports ..> UC_GenerateReports : <<extend>>
+
+' Layout hints: keep actor-triggered actions closer to actors (left),
+' and optional/extension actions to the right.
+UC_GenerateReports -[hidden]-> UC_ExportReports
+UC_ValidateQR -[hidden]-> UC_RejectInvalid
+
+@enduml

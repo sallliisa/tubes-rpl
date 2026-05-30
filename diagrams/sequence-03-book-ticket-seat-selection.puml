@@ -1,0 +1,64 @@
+@startuml
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+
+title Sequence 03 - Book Ticket, Select Seat, Create Booking Draft
+
+actor "Pelanggan" as Customer
+participant "Customer App" as App
+participant "Booking API" as BookingAPI
+participant "Schedule Service" as ScheduleSvc
+participant "Seat Inventory/Lock Service" as SeatLockSvc
+participant "Booking Service" as BookingSvc
+database "Database" as DB
+
+== Pilih jadwal ==
+Customer -> App : Pilih jadwal tayang
+App -> BookingAPI : GET /schedules/{id}/availability
+BookingAPI -> ScheduleSvc : validateScheduleBookable(id)
+ScheduleSvc -> DB : Query schedule status/time
+DB --> ScheduleSvc : schedule data
+
+alt Jadwal tidak bisa dipesan (CLOSED/CANCELLED)
+  ScheduleSvc --> BookingAPI : error SCHEDULE_NOT_BOOKABLE
+  BookingAPI --> App : 409 Conflict
+  App --> Customer : Jadwal tidak tersedia
+else Jadwal bisa dipesan
+  ScheduleSvc --> BookingAPI : schedule valid
+  BookingAPI -> SeatLockSvc : getSeatMap(scheduleId)
+  SeatLockSvc -> DB : Load seat status
+  DB --> SeatLockSvc : seat map
+  SeatLockSvc --> BookingAPI : seat map
+  BookingAPI --> App : 200 seat map
+  App --> Customer : Tampilkan denah kursi
+end
+
+== Pilih kursi dan buat booking ==
+Customer -> App : Pilih kursi tersedia
+App -> BookingAPI : POST /bookings/draft {scheduleId, seats[]}
+BookingAPI -> SeatLockSvc : lockSeats(scheduleId, seats[], ttl)
+SeatLockSvc -> DB : Lock selected seats
+DB --> SeatLockSvc : locked / rejected
+
+alt Kursi sudah diambil user lain
+  SeatLockSvc --> BookingAPI : error SEAT_NOT_AVAILABLE
+  BookingAPI --> App : 409 Seat unavailable
+  App --> Customer : Pilih kursi lain
+else Lock kursi berhasil
+  SeatLockSvc --> BookingAPI : lockId + expiryAt
+  BookingAPI -> BookingSvc : createDraft(scheduleId, seats, lockId)
+  BookingSvc -> DB : Insert booking (status=CREATED)
+  BookingSvc -> DB : Insert booking_seats
+  DB --> BookingSvc : booking created
+  BookingSvc --> BookingAPI : booking draft + totalAmount
+  BookingAPI --> App : 201 draft booking
+  App --> Customer : Lanjut ke pembayaran
+
+  opt User melebihi waktu pembayaran
+    BookingSvc -> DB : Update booking status=EXPIRED
+    SeatLockSvc -> DB : Release seat locks
+    DB --> SeatLockSvc : released
+  end
+end
+
+@enduml
